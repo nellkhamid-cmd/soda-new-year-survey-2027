@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Спасибо, что строили этот год вместе с нами — СОДА</title>
+<meta name="description" content="Новогодний опрос клиентов СОДА. Поделитесь итогами 2026 года и планами на 2027-й — это займёт около 3 минут.">
+<meta name="theme-color" content="#264646">
+<link rel="preload" href="assets/fonts/manrope-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
+:root{--bg:#f3f3f3;--white:#fff;--black:#101717;--green:#264646;--green-2:#345858;--mint:#cdf2f2;--mint-2:#8fd6d6;--red:#b8473f;--text-2:#565e5e;--line:rgba(16,23,23,.12);--radius:40px;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--black);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button,a,label{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mint-2);outline-offset:3px}
+.header{position:relative;z-index:20;padding:10px}
+.bar{max-width:1320px;height:72px;margin:0 auto;padding:0 12px 0 22px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:inline-flex;text-decoration:none;flex:none}
+.logo img{width:auto;height:24px}
+.header-note{font-size:14px;color:var(--text-2);display:flex;align-items:center;gap:9px}
+.header-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.section{padding:12px 10px 0}
+.panel{max-width:1320px;margin:0 auto;border-radius:32px;position:relative;overflow:hidden}
+.hero .panel{min-height:650px;background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(400px,.96fr);align-items:center}
+.hero-copy{position:relative;z-index:4;padding:64px 0 64px 56px;max-width:720px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:100px;background:#fff;color:var(--green);font-size:14px;line-height:1.2}
+.badge svg{width:13px;height:13px}
+.hero h1{font-size:clamp(40px,4.25vw,62px);line-height:1.12;letter-spacing:-.035em;margin:25px 0 22px}
+.hero h1 span{color:rgba(255,255,255,.55)}
+.lead{max-width:580px;font-size:18px;line-height:1.55;color:rgba(255,255,255,.78)}
+.btn{border:0;min-height:56px;padding:0 26px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;cursor:pointer;font-size:16px;font-weight:600;line-height:1.2;transition:background .2s,transform .2s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-white{background:#fff;color:var(--green)}
+.btn-white:hover{background:var(--mint)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#183636}
+.btn-quiet{background:#edf0ef;color:var(--green)}
+.btn-quiet:hover{background:#e0e7e5}
+.btn-back svg{transform:rotate(180deg)}
+.btn-back:hover svg{transform:rotate(180deg) translateX(3px)}
+.hero-action{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hero-action .btn{min-height:64px;padding:0 32px;font-size:18px}
+.time-note{font-size:14px;color:rgba(255,255,255,.65)}
+.hero-art{position:relative;align-self:stretch;min-height:570px;z-index:2}
+.city{position:absolute;width:115%;max-width:none;right:-8%;bottom:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.12))}
+.moon{position:absolute;width:180px;height:180px;border-radius:50%;right:17%;top:11%;background:radial-gradient(circle,rgba(205,242,242,.19),rgba(205,242,242,0) 68%)}
+.snow{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:snowfall var(--d) linear infinite;animation-delay:var(--delay)}
+@keyframes snowfall{0%{transform:translate3d(0,-20px,0)}50%{transform:translate3d(var(--drift),48vh,0)}100%{transform:translate3d(calc(var(--drift) * -.4),105vh,0)}}
+.survey-section{padding-bottom:12px;scroll-margin-top:16px}
+.survey-card{background:#fff;padding:38px 40px 40px}
+.survey-shell{max-width:680px;margin:0 auto}
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.step-label{font-size:13px;font-weight:600;color:var(--green);letter-spacing:.01em}
+.step-count{font-size:13px;color:var(--text-2);white-space:nowrap}
+.progress-track{height:5px;border-radius:20px;background:#e7eceb;overflow:hidden;margin-bottom:36px}
+.progress-value{width:16.6667%;height:100%;border-radius:inherit;background:var(--green);transition:width .35s ease}
+.step{animation:step-in .3s ease}
+@keyframes step-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.step-heading{margin-bottom:28px}
+.step h2,.success h2{font-size:clamp(27px,4vw,36px);line-height:1.2;letter-spacing:-.025em}
+.step-heading p{margin-top:10px;color:var(--text-2);font-size:15px;line-height:1.55}
+.question{padding:0;margin:0 0 24px;border:0;min-width:0}
+.question:last-child{margin-bottom:0}
+.question-title{display:block;width:100%;padding:0;margin-bottom:12px;font-size:16px;font-weight:600;line-height:1.45}
+.question-title .num{color:#8a9492;font-weight:500;margin-right:7px}
+.required{color:var(--red);margin-left:3px}
+.text-input{width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f8f8;color:var(--black);outline:none;transition:border .2s,background .2s,box-shadow .2s}
+.text-input::placeholder{color:#929a99;font-weight:400}
+.text-input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(38,70,70,.08)}
+textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
+.field-error{display:none;margin-top:7px;color:var(--red);font-size:13px}
+.question.invalid .field-error{display:block}
+.question.invalid .text-input{border-color:var(--red);background:#fff8f7}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.form-grid .question{margin:0}
+.form-grid .wide{grid-column:1/-1}
+.scale-main{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale-main label,.rate label{position:relative;cursor:pointer}
+.scale-main input,.rate input,.choice input,.segment input{position:absolute;opacity:0;pointer-events:none}
+.scale-main span{min-height:64px;border:1px solid var(--line);border-radius:16px;background:#f7f8f8;display:grid;place-items:center;font-size:20px;transition:all .18s}
+.scale-main input:checked+span{background:var(--green);border-color:var(--green);color:#fff;transform:translateY(-2px)}
+.scale-main input:focus-visible+span,.rate input:focus-visible+span,.choice input:focus-visible+span,.segment input:focus-visible+span{outline:3px solid var(--mint-2);outline-offset:2px}
+.scale-caption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:13px;color:var(--text-2)}
+.matrix{display:grid;gap:0}
+.matrix-item{padding:21px 0;border-top:1px solid var(--line)}
+.matrix-item:first-child{border-top:0;padding-top:0}
+.matrix-item:last-child{padding-bottom:0}
+.matrix-item .question-title{margin-bottom:13px;font-size:15px}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr)) minmax(92px,1.65fr);gap:5px}
+.rate span{min-height:46px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#f7f8f8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;transition:all .18s}
+.rate .na span{font-size:11px;line-height:1.25}
+.rate input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.rate input:disabled+span{opacity:.45;cursor:not-allowed}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{position:relative;display:block;cursor:pointer}
+.choice>span{min-height:52px;height:100%;padding:13px 38px 13px 15px;border:1px solid var(--line);border-radius:14px;background:#f7f8f8;display:flex;align-items:center;font-size:14px;line-height:1.35;transition:all .18s;position:relative}
+.choice>span::after{content:"";position:absolute;right:15px;top:50%;width:17px;height:17px;border:1px solid #a6afad;border-radius:5px;transform:translateY(-50%)}
+.choice input:checked+span{background:#e9f3f1;border-color:var(--green);color:var(--green)}
+.choice input:checked+span::after{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 4px #e9f3f1}
+.choice input:disabled+span{opacity:.43;cursor:not-allowed}
+.choice input:disabled{cursor:not-allowed}
+.other-field{margin-top:14px}
+.counter{margin-top:10px;font-size:13px;color:var(--text-2)}
+.counter.limit{color:var(--green);font-weight:600}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.segment label{position:relative;cursor:pointer}
+.segment span{min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f8f8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
+.segment input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.followup-box{margin-top:28px;padding:22px;border-radius:20px;background:#f0f5f4}
+.followup-box .question{margin:0}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.form-nav .btn{min-width:132px}
+.form-nav .btn-next{margin-left:auto;min-width:154px}
+.submit-error{display:none;margin-top:16px;padding:13px 15px;border-radius:12px;background:#fff0ee;color:#8e322c;font-size:14px}
+.submit-error.show{display:block}
+.btn[disabled]{opacity:.65;cursor:wait}
+.spinner{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.loading .spinner{display:block}
+.loading .arrow{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success{text-align:center;max-width:640px;margin:0 auto;padding:42px 0 30px;animation:step-in .45s ease}
+.success-icon{width:74px;height:74px;border-radius:24px;background:var(--green);color:var(--mint);display:grid;place-items:center;margin:0 auto 26px;transform:rotate(-5deg)}
+.success-icon svg{width:35px;height:35px;transform:rotate(5deg)}
+.success p{margin:20px auto 0;color:var(--text-2);font-size:17px;line-height:1.65;max-width:580px}
+.signature{display:inline-block;margin-top:26px;padding:14px 20px;border-radius:14px;background:var(--mint);color:var(--green);font-weight:600}
+.footer{padding:22px 20px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1320px;margin:0 auto;color:#7a8381;font-size:13px}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--green)}
+.demo{position:fixed;left:12px;bottom:12px;z-index:50;max-width:360px;padding:12px 38px 12px 14px;background:#101717;color:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);font-size:12px;line-height:1.45;display:none}
+.demo.show{display:block}
+.demo button{position:absolute;right:8px;top:7px;border:0;background:none;color:#fff;opacity:.65;font-size:22px;cursor:pointer}
+@media(min-width:960px){
+  .header{padding:18px 10px 0}.bar{height:82px;border-radius:36px;padding:0 18px 0 30px}.logo img{height:27px}
+  .section{padding-top:18px}.panel{border-radius:var(--radius)}
+  .matrix-item{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:center}.matrix-item .question-title{margin:0}
+}
+@media(max-width:1100px){
+  .hero .panel{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr)}.hero-copy{padding-left:40px}.hero h1{font-size:46px}.hero-art{min-height:540px}.city{width:135%;right:-22%}
+}
+@media(max-width:799px){
+  .hero .panel{display:block;min-height:0}.hero-copy{padding:42px 28px 0;max-width:650px}.hero h1{font-size:clamp(36px,7.5vw,52px)}.hero-art{height:370px;min-height:0;margin-top:-10px}.city{width:88%;right:-4%;bottom:-5%}.moon{width:130px;height:130px;right:16%;top:2%}.lead{font-size:16px}.survey-card{padding:32px 24px}
+}
+@media(max-width:540px){
+  .bar{height:64px;border-radius:24px;padding-left:17px}.logo img{height:21px}.header-note{font-size:11px;gap:6px}.header-note .desktop-note{display:none}
+  .hero-copy{padding:32px 20px 0}.hero h1{margin:20px 0 17px;letter-spacing:-.03em}.badge{font-size:12px;padding:9px 13px}.hero-art{height:270px;margin-top:4px}.city{width:115%;right:-14%;bottom:-2%}.hero-action{margin-top:26px;gap:12px}.hero-action .btn{min-height:58px;font-size:16px}.time-note{font-size:12px}
+  .survey-card{padding:26px 14px 24px}.progress-track{margin-bottom:28px}.step-heading{margin-bottom:24px}.step-heading p{font-size:14px}.form-grid{grid-template-columns:1fr;gap:22px}.form-grid .question{grid-column:1}.choices{grid-template-columns:1fr}.question{margin-bottom:23px}.scale-main{gap:5px}.scale-main span{min-height:56px;border-radius:13px}.followup-box{padding:17px 14px}.form-nav{margin-top:26px;padding-top:20px}.form-nav .btn{min-width:108px;padding:0 18px}.form-nav .btn-next{min-width:135px}.footer{padding:20px 16px 26px;flex-direction:column;align-items:flex-start;gap:6px}.success{padding:28px 0 20px}.success p{font-size:15px}
+}
+@media(max-width:380px){
+  .section{padding-left:4px;padding-right:4px}.survey-card{padding-left:6px;padding-right:6px}.hero-copy{padding-left:16px;padding-right:16px}.hero h1{font-size:34px}.header{padding-left:6px;padding-right:6px}.header-note{display:none}.bar{justify-content:center}.rate{grid-template-columns:repeat(5,minmax(44px,1fr)) minmax(58px,1.25fr);gap:4px}.rate .na span{font-size:9px}.survey-shell .step-heading,.survey-shell .question:not(.matrix-question),.form-nav,.submit-error{margin-left:8px;margin-right:8px}.matrix-question{margin-left:8px;margin-right:8px}.matrix-item{padding-left:0;padding-right:0}.scale-caption{font-size:11px}.form-nav .btn{min-width:100px;padding:0 13px}.form-nav .btn-next{min-width:125px}.success{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.snow{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 0 2.2 8.1 6.8-4.7-4.7 6.8 8.1 2.2-8.1 2.2 4.7 6.8-6.8-4.7L12 24l-2.2-8.1L3 20.6l4.7-6.8L0 12l7.7-1.8-4.7-6.8 6.8 4.7Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h13M10 4l5 5-5 5"/></symbol>
+</svg>
+<header class="header">
+  <div class="bar">
+    <a class="logo" href="https://sodaa.ru" target="_blank" rel="noopener" aria-label="СОДА — трафик-агентство"><img src="assets/img/soda-logo-dark.png" alt="СОДА" width="216" height="26"></a>
+    <div class="header-note">Итоги 2026 <span class="desktop-note">·</span> <span class="desktop-note">планы на 2027</span></div>
+  </div>
+</header>
+<main>
+  <section class="section hero" id="intro">
+    <div class="panel">
+      <div class="snow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="badge"><svg aria-hidden="true"><use href="#i-star"/></svg>С наступающим 2027 годом!</span>
+        <h1>Спасибо, что строили этот год <span>вместе с нами</span></h1>
+        <p class="lead">Расскажите, что получилось хорошо, а что стоит улучшить. Ответы читает руководитель направления, и каждый из них мы учтём в планах на следующий год.</p>
+        <div class="hero-action">
+          <a class="btn btn-white" href="#survey" id="start">Начать<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <span class="time-note">Займёт около 3 минут</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div>
+        <svg class="city" viewBox="0 0 720 570" fill="none">
+          <defs>
+            <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#547170"/><stop offset="1" stop-color="#1a3636"/></linearGradient>
+            <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f6060"/><stop offset="1" stop-color="#142e2e"/></linearGradient>
+            <linearGradient id="snowcap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ffff"/><stop offset="1" stop-color="#a9cecb"/></linearGradient>
+            <pattern id="win1" width="49" height="47" patternUnits="userSpaceOnUse"><rect x="12" y="12" width="16" height="20" rx="2" fill="#f8d58a" opacity=".88"/><rect x="31" y="12" width="8" height="20" rx="1" fill="#9fc3bd" opacity=".25"/></pattern>
+            <pattern id="win2" width="44" height="42" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="12" height="17" rx="1" fill="#f5c875" opacity=".78"/><rect x="27" y="10" width="9" height="17" rx="1" fill="#d6eee7" opacity=".19"/></pattern>
+          </defs>
+          <circle cx="543" cy="100" r="47" fill="#d8eeea" opacity=".75"/>
+          <path d="M0 460 96 390l60 27 90-72 82 49 101-68 96 58 88-46 107 71v161H0Z" fill="#254847" opacity=".58"/>
+          <path d="M52 264h140v259H52z" fill="url(#b2)"/><path d="m44 264 20-18h140l-12 18Z" fill="url(#snowcap)"/><path d="M67 282h110v220H67z" fill="url(#win1)"/>
+          <path d="M191 176h179v347H191z" fill="url(#b1)"/><path d="m181 176 24-20h181l-16 20Z" fill="url(#snowcap)"/><path d="M211 197h139v300H211z" fill="url(#win2)"/>
+          <path d="M365 240h131v283H365z" fill="url(#b2)"/><path d="m357 240 18-17h137l-16 17Z" fill="url(#snowcap)"/><path d="M383 260h95v244h-95z" fill="url(#win1)"/>
+          <path d="M480 118h172v405H480z" fill="url(#b1)"/><path d="m471 118 20-20h178l-17 20Z" fill="url(#snowcap)"/><path d="M502 143h128v352H502z" fill="url(#win2)"/>
+          <path d="M0 513c132-45 212-17 325-3 128 16 236-43 395-9v69H0Z" fill="#d6e9e6"/><path d="M0 537c149-28 263 17 405 3 112-11 209-28 315-3v33H0Z" fill="#f3f8f7"/>
+          <g stroke="#173535" stroke-width="7" stroke-linecap="round"><path d="M105 471v55m-27-37 27-27 27 27M94 506l11-16 11 16M414 471v55m-27-37 27-27 27 27M403 506l11-16 11 16"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section survey-section" id="survey">
+    <div class="panel survey-card" id="survey-card">
+      <div class="survey-shell">
+        <div id="progress">
+          <div class="progress-head"><span class="step-label" id="step-name">О вас</span><span class="step-count" id="step-count">Шаг 1 из 6</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Прогресс заполнения" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="progress-track"><div class="progress-value" id="progress-value"></div></div>
+        </div>
+        <form id="survey-form" novalidate>
+          <section class="step" data-step="0" aria-labelledby="step-title-0">
+            <div class="step-heading"><h2 id="step-title-0" tabindex="-1">Давайте познакомимся поближе</h2><p>Так мы поймём, о каком проекте идёт речь, и сможем ответить вам лично.</p></div>
+            <div class="form-grid">
+              <div class="question wide" data-field="contact_name"><label class="question-title" for="contact_name"><span class="num">01</span>Контактное лицо<span class="required">*</span></label><input class="text-input" id="contact_name" name="contact_name" type="text" autocomplete="name" placeholder="Имя и фамилия" required><div class="field-error" role="alert">Пожалуйста, укажите имя</div></div>
+              <div class="question wide"><label class="question-title" for="position"><span class="num">02</span>Должность</label><input class="text-input" id="position" name="position" type="text" autocomplete="organization-title" placeholder="Например, директор по маркетингу"></div>
+              <div class="question" data-field="developer"><label class="question-title" for="developer"><span class="num">03</span>Застройщик<span class="required">*</span></label><input class="text-input" id="developer" name="developer" type="text" autocomplete="organization" required><div class="field-error" role="alert">Пожалуйста, укажите застройщика</div></div>
+              <div class="question" data-field="city"><label class="question-title" for="city"><span class="num">04</span>Город<span class="required">*</span></label><input class="text-input" id="city" name="city" type="text" autocomplete="address-level2" required><div class="field-error" role="alert">Пожалуйста, укажите город</div></div>
+              <div class="question wide"><label class="question-title" for="project"><span class="num">05</span>Проект / ЖК</label><input class="text-input" id="project" name="project" type="text" placeholder="Если у вас несколько проектов"></div>
+            </div>
+          </section>
+
+          <section class="step" data-step="1" aria-labelledby="step-title-1" hidden>
+            <div class="step-heading"><h2 id="step-title-1" tabindex="-1">Общее впечатление</h2><p>Оцените ваш опыт работы с нами за этот год.</p></div>
+            <fieldset class="question" data-field="recommend_score"><legend class="question-title"><span class="num">06</span>Насколько вероятно, что вы порекомендуете нас коллегам?<span class="required">*</span></legend><div class="scale-main">
+              <label><input type="radio" name="recommend_score" value="1" required><span>1</span></label><label><input type="radio" name="recommend_score" value="2"><span>2</span></label><label><input type="radio" name="recommend_score" value="3"><span>3</span></label><label><input type="radio" name="recommend_score" value="4"><span>4</span></label><label><input type="radio" name="recommend_score" value="5"><span>5</span></label>
+            </div><div class="scale-caption"><span>Точно нет</span><span>Обязательно</span></div><div class="field-error" role="alert">Выберите оценку</div></fieldset>
+          </section>
+
+          <section class="step" data-step="2" aria-labelledby="step-title-2" hidden>
+            <div class="step-heading"><h2 id="step-title-2" tabindex="-1">Оцените нашу работу по направлениям</h2><p>1 — плохо, 5 — отлично. Если не сталкивались с чем-то напрямую, выберите «Не могу оценить».</p></div>
+            <div class="matrix" id="matrix">
+              <div class="matrix-item" data-rating="leads_quantity"><span class="question-title">Количество заявок</span><div class="rate" role="radiogroup" aria-label="Количество заявок">
+                <label><input type="radio" name="leads_quantity" value="1"><span>1</span></label><label><input type="radio" name="leads_quantity" value="2"><span>2</span></label><label><input type="radio" name="leads_quantity" value="3"><span>3</span></label><label><input type="radio" name="leads_quantity" value="4"><span>4</span></label><label><input type="radio" name="leads_quantity" value="5"><span>5</span></label><label class="na"><input type="radio" name="leads_quantity" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="leads_quality"><span class="question-title">Качество заявок (доля целевых)</span><div class="rate" role="radiogroup" aria-label="Качество заявок">
+                <label><input type="radio" name="leads_quality" value="1"><span>1</span></label><label><input type="radio" name="leads_quality" value="2"><span>2</span></label><label><input type="radio" name="leads_quality" value="3"><span>3</span></label><label><input type="radio" name="leads_quality" value="4"><span>4</span></label><label><input type="radio" name="leads_quality" value="5"><span>5</span></label><label class="na"><input type="radio" name="leads_quality" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="communication"><span class="question-title">Скорость реакции и удобство коммуникации</span><div class="rate" role="radiogroup" aria-label="Скорость реакции и удобство коммуникации">
+                <label><input type="radio" name="communication" value="1"><span>1</span></label><label><input type="radio" name="communication" value="2"><span>2</span></label><label><input type="radio" name="communication" value="3"><span>3</span></label><label><input type="radio" name="communication" value="4"><span>4</span></label><label><input type="radio" name="communication" value="5"><span>5</span></label><label class="na"><input type="radio" name="communication" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="reporting"><span class="question-title">Отчётность: понятно, куда идёт бюджет и что вы получаете</span><div class="rate" role="radiogroup" aria-label="Отчётность">
+                <label><input type="radio" name="reporting" value="1"><span>1</span></label><label><input type="radio" name="reporting" value="2"><span>2</span></label><label><input type="radio" name="reporting" value="3"><span>3</span></label><label><input type="radio" name="reporting" value="4"><span>4</span></label><label><input type="radio" name="reporting" value="5"><span>5</span></label><label class="na"><input type="radio" name="reporting" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="creatives"><span class="question-title">Креативы и рекламные материалы</span><div class="rate" role="radiogroup" aria-label="Креативы и рекламные материалы">
+                <label><input type="radio" name="creatives" value="1"><span>1</span></label><label><input type="radio" name="creatives" value="2"><span>2</span></label><label><input type="radio" name="creatives" value="3"><span>3</span></label><label><input type="radio" name="creatives" value="4"><span>4</span></label><label><input type="radio" name="creatives" value="5"><span>5</span></label><label class="na"><input type="radio" name="creatives" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="proactivity"><span class="question-title">Проактивность: предлагаем ли мы идеи и гипотезы сами</span><div class="rate" role="radiogroup" aria-label="Проактивность">
+                <label><input type="radio" name="proactivity" value="1"><span>1</span></label><label><input type="radio" name="proactivity" value="2"><span>2</span></label><label><input type="radio" name="proactivity" value="3"><span>3</span></label><label><input type="radio" name="proactivity" value="4"><span>4</span></label><label><input type="radio" name="proactivity" value="5"><span>5</span></label><label class="na"><input type="radio" name="proactivity" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+              <div class="matrix-item" data-rating="sales_team"><span class="question-title">Взаимодействие с вашим отделом продаж</span><div class="rate" role="radiogroup" aria-label="Взаимодействие с вашим отделом продаж">
+                <label><input type="radio" name="sales_team" value="1"><span>1</span></label><label><input type="radio" name="sales_team" value="2"><span>2</span></label><label><input type="radio" name="sales_team" value="3"><span>3</span></label><label><input type="radio" name="sales_team" value="4"><span>4</span></label><label><input type="radio" name="sales_team" value="5"><span>5</span></label><label class="na"><input type="radio" name="sales_team" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
+              </div></div>
+            </div>
+          </section>
+
+          <section class="step" data-step="3" aria-labelledby="step-title-3" hidden>
+            <div class="step-heading"><h2 id="step-title-3" tabindex="-1">Что было ценно</h2><p>Отметьте до трёх самых важных для вас вещей.</p></div>
+            <fieldset class="question"><legend class="question-title"><span class="num">08</span>Что вам больше всего нравилось в работе с нами?</legend><div class="choices" id="valuable-choices">
+              <label class="choice"><input type="checkbox" name="valuable" value="Стабильный поток заявок"><span>Стабильный поток заявок</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Качество лидов"><span>Качество лидов</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Быстрая реакция"><span>Быстрая реакция</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Понятная отчётность"><span>Понятная отчётность</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Сильные креативы"><span>Сильные креативы</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Стратегическое мышление и идеи"><span>Стратегическое мышление и идеи</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Конкретный специалист в команде"><span>Конкретный специалист в команде</span></label>
+              <label class="choice"><input type="checkbox" name="valuable" value="Гибкость в работе с бюджетом"><span>Гибкость в работе с бюджетом</span></label>
+            </div><div class="counter" id="valuable-counter" aria-live="polite">Выбрано 0 из 3</div><div class="other-field"><label class="question-title" for="valuable_other">Своё: что ещё было ценно</label><input class="text-input" id="valuable_other" name="valuable_other" type="text" placeholder="Ваш вариант"></div></fieldset>
+            <div class="question"><label class="question-title" for="memorable"><span class="num">09</span>Что запомнилось особенно?</label><textarea class="text-input" id="memorable" name="memorable" placeholder="Кейс, решение, человек в команде"></textarea></div>
+          </section>
+
+          <section class="step" data-step="4" aria-labelledby="step-title-4" hidden>
+            <div class="step-heading"><h2 id="step-title-4" tabindex="-1">Что улучшить</h2><p>Можно выбрать несколько вариантов. Честный ответ поможет нам больше, чем вежливый.</p></div>
+            <fieldset class="question"><legend class="question-title"><span class="num">10</span>Что мешало или вызывало неудобства?</legend><div class="choices" id="obstacles-choices">
+              <label class="choice"><input type="checkbox" name="obstacles" value="Долгие ответы"><span>Долгие ответы</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Мало инициативы с вашей стороны"><span>Мало инициативы с вашей стороны</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Непонятная отчётность"><span>Непонятная отчётность</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Качество лидов"><span>Качество лидов</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Креативы"><span>Креативы</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Смена специалистов на проекте"><span>Смена специалистов на проекте</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Срывы сроков"><span>Срывы сроков</span></label>
+              <label class="choice"><input type="checkbox" name="obstacles" value="Ничего не мешало" data-exclusive><span>Ничего не мешало</span></label>
+            </div><div class="other-field"><label class="question-title" for="obstacles_other">Своё: что ещё мешало</label><input class="text-input" id="obstacles_other" name="obstacles_other" type="text" placeholder="Ваш вариант"></div></fieldset>
+            <div class="followup-box"><div class="question"><label class="question-title" for="followup_answer"><span class="num">11</span><span id="followup-label">Что нам точно нельзя потерять в 2027 году?</span></label><textarea class="text-input" id="followup_answer" name="followup_answer" placeholder="Расскажите чуть подробнее"></textarea></div></div>
+          </section>
+
+          <section class="step" data-step="5" aria-labelledby="step-title-5" hidden>
+            <div class="step-heading"><h2 id="step-title-5" tabindex="-1">Планы на 2027</h2><p>Можно выбрать несколько вариантов. Это поможет нам заранее подготовить решения под ваши цели.</p></div>
+            <fieldset class="question"><legend class="question-title"><span class="num">12</span>Какие задачи стоят перед проектом в 2027 году?</legend><div class="choices">
+              <label class="choice"><input type="checkbox" name="plans" value="Старт продаж новой очереди или нового ЖК"><span>Старт продаж новой очереди или нового ЖК</span></label>
+              <label class="choice"><input type="checkbox" name="plans" value="Рост объёма продаж"><span>Рост объёма продаж</span></label>
+              <label class="choice"><input type="checkbox" name="plans" value="Снижение стоимости сделки"><span>Снижение стоимости сделки</span></label>
+              <label class="choice"><input type="checkbox" name="plans" value="Выход на новую аудиторию или рынок"><span>Выход на новую аудиторию или рынок</span></label>
+              <label class="choice"><input type="checkbox" name="plans" value="Усиление бренда девелопера"><span>Усиление бренда девелопера</span></label>
+              <label class="choice"><input type="checkbox" name="plans" value="Сквозная аналитика и прозрачность воронки"><span>Сквозная аналитика и прозрачность воронки</span></label>
+            </div><div class="other-field"><label class="question-title" for="plans_other">Своё: другие задачи</label><input class="text-input" id="plans_other" name="plans_other" type="text" placeholder="Ваш вариант"></div></fieldset>
+            <fieldset class="question"><legend class="question-title"><span class="num">13</span>Хотите обсудить итоги года и планы на 2027?</legend><div class="segment"><label><input type="radio" name="discuss" value="Да, напишите мне"><span>Да, напишите мне</span></label><label><input type="radio" name="discuss" value="Не сейчас"><span>Не сейчас</span></label></div></fieldset>
+          </section>
+
+          <div class="form-nav" id="form-nav">
+            <button class="btn btn-quiet btn-back" type="button" id="back" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg>Назад</button>
+            <button class="btn btn-green btn-next" type="submit" id="next"><span>Далее</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="spinner" aria-hidden="true"></span></button>
+          </div>
+          <div class="submit-error" id="submit-error" role="alert">Не удалось отправить ответы. Проверьте подключение к интернету и попробуйте ещё раз.</div>
+        </form>
+        <div class="success" id="success" aria-live="polite" hidden>
+          <div class="success-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+          <h2 tabindex="-1" id="success-title">Спасибо! Ваши ответы у нас</h2>
+          <p>Желаем, чтобы 2027 год принёс вашим проектам высокие продажи, довольных покупателей и спокойные сдачи в срок. В январе расскажем, что мы изменим по итогам ваших ответов.</p>
+          <div class="signature">С наступающим Новым годом! Команда СОДА</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><span>© Трафик-агентство СОДА, 2026</span><a href="https://sodaa.ru" target="_blank" rel="noopener">sodaa.ru</a></footer>
+<div class="demo" id="demo"><button type="button" aria-label="Скрыть">×</button><b>Демо-режим.</b> Ответы не отправляются. Подключите адрес приёма в <code>CONFIG.endpoint</code>.</div>
+<script>
+/* Подключение приёма ответов: URL веб-приложения Google Apps Script.
+   Таблица, CRM и почта настраиваются в файле apps_script.gs.
+   Пока endpoint пуст, страница работает в демо-режиме и не отправляет данные. */
+const CONFIG = {
+  endpoint: '',
+  storageKey: 'soda-new-year-survey-2027-v1'
+};
+
+(function(){
+  const form=document.getElementById('survey-form');
+  const steps=[...form.querySelectorAll('.step')];
+  const stepNames=['О вас','Общее впечатление','Оценка по направлениям','Что было ценно','Что улучшить','Планы на 2027'];
+  const next=document.getElementById('next');
+  const back=document.getElementById('back');
+  const submitError=document.getElementById('submit-error');
+  const valuable=[...form.querySelectorAll('input[name="valuable"]')];
+  const obstacles=[...form.querySelectorAll('input[name="obstacles"]')];
+  let currentStep=0;
+  let submitting=false;
+
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reducedMotion){
+    const snow=document.querySelector('.snow');
+    for(let i=0;i<42;i++){
+      const flake=document.createElement('i');
+      flake.style.setProperty('--x',(Math.random()*100).toFixed(2)+'%');
+      flake.style.setProperty('--s',(2+Math.random()*4).toFixed(1)+'px');
+      flake.style.setProperty('--o',(.25+Math.random()*.55).toFixed(2));
+      flake.style.setProperty('--d',(8+Math.random()*11).toFixed(1)+'s');
+      flake.style.setProperty('--delay',(-Math.random()*18).toFixed(1)+'s');
+      flake.style.setProperty('--drift',(-35+Math.random()*70).toFixed(0)+'px');
+      snow.appendChild(flake);
+    }
+  }
+
+  function getValues(){
+    const values={};
+    [...form.elements].forEach(el=>{
+      if(!el.name) return;
+      if(el.type==='checkbox'||el.type==='radio'){
+        if(!values[el.name]) values[el.name]=[];
+        if(el.checked) values[el.name].push(el.value);
+      }else values[el.name]=el.value;
+    });
+    return values;
+  }
+
+  function saveDraft(){
+    try{localStorage.setItem(CONFIG.storageKey,JSON.stringify({step:currentStep,values:getValues()}));}catch(e){}
+  }
+
+  function restoreDraft(){
+    try{
+      const draft=JSON.parse(localStorage.getItem(CONFIG.storageKey));
+      if(!draft||!draft.values) return;
+      [...form.elements].forEach(el=>{
+        if(!el.name||!(el.name in draft.values)) return;
+        const saved=draft.values[el.name];
+        if(el.type==='checkbox'||el.type==='radio') el.checked=Array.isArray(saved)&&saved.includes(el.value);
+        else el.value=typeof saved==='string'?saved:'';
+      });
+      currentStep=Math.max(0,Math.min(5,Number(draft.step)||0));
+    }catch(e){}
+  }
+
+  function updateValuable(){
+    const count=valuable.filter(el=>el.checked).length;
+    valuable.forEach(el=>{el.disabled=count>=3&&!el.checked;});
+    const counter=document.getElementById('valuable-counter');
+    counter.textContent='Выбрано '+count+' из 3';
+    counter.classList.toggle('limit',count===3);
+  }
+
+  function updateFollowup(){
+    const score=Number(getRadioValue('recommend_score'));
+    const label=score<=3?'Что главное пошло не так?':score===4?'Чего не хватило до 5?':'Что нам точно нельзя потерять в 2027 году?';
+    document.getElementById('followup-label').textContent=label;
+  }
+
+  function getRadioValue(name){
+    const checked=form.querySelector('input[name="'+name+'"]:checked');
+    return checked?checked.value:'';
+  }
+
+  function getCheckedValues(name){
+    return [...form.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>el.value);
+  }
+
+  function validateStep(){
+    const step=steps[currentStep];
+    let firstInvalid=null;
+    step.querySelectorAll('.question.invalid').forEach(el=>el.classList.remove('invalid'));
+    step.querySelectorAll('[required]').forEach(input=>{
+      const question=input.closest('.question');
+      const valid=input.type==='radio'?!!step.querySelector('input[name="'+input.name+'"]:checked'):input.value.trim().length>0;
+      if(!valid){question.classList.add('invalid');firstInvalid=firstInvalid||input;}
+    });
+    if(firstInvalid){firstInvalid.focus();return false;}
+    return true;
+  }
+
+  function showStep(index,scroll=true){
+    currentStep=index;
+    steps.forEach((step,i)=>{step.hidden=i!==index;step.classList.toggle('active',i===index);});
+    document.getElementById('step-name').textContent=stepNames[index];
+    document.getElementById('step-count').textContent='Шаг '+(index+1)+' из 6';
+    document.getElementById('progress-value').style.width=((index+1)/6*100)+'%';
+    const track=document.getElementById('progress-track');
+    track.setAttribute('aria-valuenow',String(index+1));
+    back.hidden=index===0;
+    next.querySelector('span').textContent=index===5?'Отправить':'Далее';
+    submitError.classList.remove('show');
+    if(index===4) updateFollowup();
+    saveDraft();
+    if(scroll){
+      document.getElementById('survey').scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
+      setTimeout(()=>document.getElementById('step-title-'+index).focus({preventScroll:true}),reducedMotion?0:280);
+    }
+  }
+
+  valuable.forEach(el=>el.addEventListener('change',updateValuable));
+  obstacles.forEach(el=>el.addEventListener('change',()=>{
+    if(!el.checked) return;
+    if(el.hasAttribute('data-exclusive')) obstacles.forEach(other=>{if(other!==el) other.checked=false;});
+    else{const none=obstacles.find(other=>other.hasAttribute('data-exclusive'));none.checked=false;}
+  }));
+
+  form.addEventListener('input',e=>{
+    const question=e.target.closest('.question');
+    if(question) question.classList.remove('invalid');
+    submitError.classList.remove('show');
+    saveDraft();
+  });
+  form.addEventListener('change',e=>{
+    const question=e.target.closest('.question');
+    if(question) question.classList.remove('invalid');
+    saveDraft();
+  });
+
+  next.addEventListener('click',e=>{
+    e.preventDefault();
+    if(submitting||!validateStep()) return;
+    if(currentStep<5) showStep(currentStep+1);
+    else form.requestSubmit();
+  });
+  back.addEventListener('click',()=>{if(currentStep>0) showStep(currentStep-1);});
+  document.getElementById('start').addEventListener('click',()=>{
+    setTimeout(()=>document.getElementById('step-title-'+currentStep).focus({preventScroll:true}),reducedMotion?0:450);
+  });
+
+  function buildPayload(){
+    const values=getValues();
+    const query=new URLSearchParams(location.search);
+    const payload={
+      submitted_at:new Date().toISOString(),
+      contact_name:values.contact_name.trim(),
+      position:values.position.trim(),
+      developer:values.developer.trim(),
+      city:values.city.trim(),
+      project:values.project.trim(),
+      recommend_score:getRadioValue('recommend_score'),
+      leads_quantity:getRadioValue('leads_quantity'),
+      leads_quality:getRadioValue('leads_quality'),
+      communication:getRadioValue('communication'),
+      reporting:getRadioValue('reporting'),
+      creatives:getRadioValue('creatives'),
+      proactivity:getRadioValue('proactivity'),
+      sales_team:getRadioValue('sales_team'),
+      valuable:getCheckedValues('valuable'),
+      valuable_other:values.valuable_other.trim(),
+      memorable:values.memorable.trim(),
+      obstacles:getCheckedValues('obstacles'),
+      obstacles_other:values.obstacles_other.trim(),
+      followup_question:document.getElementById('followup-label').textContent,
+      followup_answer:values.followup_answer.trim(),
+      plans:getCheckedValues('plans'),
+      plans_other:values.plans_other.trim(),
+      discuss:getRadioValue('discuss'),
+      page:location.href
+    };
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(key=>{payload[key]=query.get(key)||'';});
+    return payload;
+  }
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(submitting||!validateStep()) return;
+    submitting=true;
+    next.disabled=true;
+    next.classList.add('loading');
+    next.querySelector('span').textContent='Отправляем…';
+    submitError.classList.remove('show');
+    const payload=buildPayload();
+    try{
+      if(CONFIG.endpoint){
+        await fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      }else{
+        console.info('[СОДА] Демо-режим, ответы не отправлены:',payload);
+        await new Promise(resolve=>setTimeout(resolve,650));
+      }
+      try{localStorage.removeItem(CONFIG.storageKey);}catch(err){}
+      form.hidden=true;
+      document.getElementById('progress').hidden=true;
+      document.getElementById('success').hidden=false;
+      document.getElementById('survey').scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'center'});
+      setTimeout(()=>document.getElementById('success-title').focus({preventScroll:true}),reducedMotion?0:300);
+    }catch(err){
+      submitError.classList.add('show');
+      next.querySelector('span').textContent='Отправить ещё раз';
+      saveDraft();
+    }finally{
+      submitting=false;
+      next.disabled=false;
+      next.classList.remove('loading');
+      if(!form.hidden&&currentStep===5&&!submitError.classList.contains('show')) next.querySelector('span').textContent='Отправить';
+    }
+  });
+
+  restoreDraft();
+  updateValuable();
+  updateFollowup();
+  showStep(currentStep,false);
+  if(!CONFIG.endpoint&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+    const demo=document.getElementById('demo');
+    demo.classList.add('show');
+    demo.querySelector('button').addEventListener('click',()=>demo.classList.remove('show'));
+  }
+})();
+</script>
+</body>
+</html>
