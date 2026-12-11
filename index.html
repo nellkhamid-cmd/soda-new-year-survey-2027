@@ -28,8 +28,8 @@ h1,h2,h3{font-weight:600;text-wrap:balance}
 .bar{max-width:1320px;height:72px;margin:0 auto;padding:0 12px 0 22px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:inline-flex;text-decoration:none;flex:none}
 .logo img{width:auto;height:24px}
-.header-note{font-size:14px;color:var(--text-2);display:flex;align-items:center;gap:9px}
-.header-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.header-site{min-height:44px;padding:0 18px;border-radius:14px;font-size:14px}
+.header-site svg{width:15px;height:15px}
 .section{padding:12px 10px 0}
 .panel{max-width:1320px;margin:0 auto;border-radius:32px;position:relative;overflow:hidden}
 .hero .panel{min-height:650px;background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(400px,.96fr);align-items:center}
@@ -55,7 +55,7 @@ h1,h2,h3{font-weight:600;text-wrap:balance}
 .hero-action .btn{min-height:64px;padding:0 32px;font-size:18px}
 .time-note{font-size:14px;color:rgba(255,255,255,.65)}
 .hero-art{position:relative;align-self:stretch;min-height:570px;z-index:2}
-.city{position:absolute;width:115%;max-width:none;right:-8%;bottom:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.12))}
+.city{position:absolute;width:100%;max-width:none;right:0;bottom:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.12))}
 .moon{position:absolute;width:180px;height:180px;border-radius:50%;right:17%;top:11%;background:radial-gradient(circle,rgba(205,242,242,.19),rgba(205,242,242,0) 68%)}
 .snow{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:snowfall var(--d) linear infinite;animation-delay:var(--delay)}
@@ -76,7 +76,6 @@ h1,h2,h3{font-weight:600;text-wrap:balance}
 .question{padding:0;margin:0 0 24px;border:0;min-width:0}
 .question:last-child{margin-bottom:0}
 .question-title{display:block;width:100%;padding:0;margin-bottom:12px;font-size:16px;font-weight:600;line-height:1.45}
-.question-title .num{color:#8a9492;font-weight:500;margin-right:7px}
 .required{color:var(--red);margin-left:3px}
 .text-input{width:100%;min-height:56px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f8f8;color:var(--black);outline:none;transition:border .2s,background .2s,box-shadow .2s}
 .text-input::placeholder{color:#929a99;font-weight:400}
@@ -114,8 +113,6 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
 .choice input:disabled+span{opacity:.43;cursor:not-allowed}
 .choice input:disabled{cursor:not-allowed}
 .other-field{margin-top:14px}
-.counter{margin-top:10px;font-size:13px;color:var(--text-2)}
-.counter.limit{color:var(--green);font-weight:600}
 .segment{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .segment label{position:relative;cursor:pointer}
 .segment span{min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#f7f8f8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px}
@@ -132,11 +129,17 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
 .loading .spinner{display:block}
 .loading .arrow{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.success{text-align:center;max-width:640px;margin:0 auto;padding:42px 0 30px;animation:step-in .45s ease}
-.success-icon{width:74px;height:74px;border-radius:24px;background:var(--green);color:var(--mint);display:grid;place-items:center;margin:0 auto 26px;transform:rotate(-5deg)}
+.success{text-align:center;max-width:680px;margin:0 auto;padding:42px 0 30px;animation:step-in .45s ease;color:#fff}
+.success-logo{height:32px;width:auto;margin:0 auto 48px;filter:brightness(0) invert(1)}
+.success-icon{width:74px;height:74px;border-radius:24px;background:rgba(255,255,255,.12);color:var(--mint);display:grid;place-items:center;margin:0 auto 26px;transform:rotate(-5deg)}
 .success-icon svg{width:35px;height:35px;transform:rotate(5deg)}
-.success p{margin:20px auto 0;color:var(--text-2);font-size:17px;line-height:1.65;max-width:580px}
+.submitted .success h2{font-size:clamp(34px,5vw,54px)}
+.success p{margin:20px auto 0;color:rgba(255,255,255,.76);font-size:17px;line-height:1.65;max-width:580px}
 .signature{display:inline-block;margin-top:26px;padding:14px 20px;border-radius:14px;background:var(--mint);color:var(--green);font-weight:600}
+body.submitted{background:var(--green)}
+.submitted .header,.submitted .hero,.submitted .footer{display:none}
+.submitted .survey-section{padding:0}
+.submitted .survey-card{max-width:none;min-height:100svh;border-radius:0;background:var(--green);display:grid;place-items:center;padding:40px 20px}
 .footer{padding:22px 20px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1320px;margin:0 auto;color:#7a8381;font-size:13px}
 .footer a{text-decoration:none}
 .footer a:hover{color:var(--green)}
@@ -149,18 +152,18 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
   .matrix-item{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:center}.matrix-item .question-title{margin:0}
 }
 @media(max-width:1100px){
-  .hero .panel{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr)}.hero-copy{padding-left:40px}.hero h1{font-size:46px}.hero-art{min-height:540px}.city{width:135%;right:-22%}
+  .hero .panel{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr)}.hero-copy{padding-left:40px}.hero h1{font-size:46px}.hero-art{min-height:540px}.city{width:100%;right:0}
 }
 @media(max-width:799px){
-  .hero .panel{display:block;min-height:0}.hero-copy{padding:42px 28px 0;max-width:650px}.hero h1{font-size:clamp(36px,7.5vw,52px)}.hero-art{height:370px;min-height:0;margin-top:-10px}.city{width:88%;right:-4%;bottom:-5%}.moon{width:130px;height:130px;right:16%;top:2%}.lead{font-size:16px}.survey-card{padding:32px 24px}
+  .hero .panel{display:block;min-height:0}.hero-copy{padding:42px 28px 0;max-width:650px}.hero h1{font-size:clamp(36px,7.5vw,52px)}.hero-art{height:370px;min-height:0;margin-top:-10px}.city{width:100%;right:0;bottom:0}.moon{width:130px;height:130px;right:16%;top:2%}.lead{font-size:16px}.survey-card{padding:32px 24px}
 }
 @media(max-width:540px){
-  .bar{height:64px;border-radius:24px;padding-left:17px}.logo img{height:21px}.header-note{font-size:11px;gap:6px}.header-note .desktop-note{display:none}
-  .hero-copy{padding:32px 20px 0}.hero h1{margin:20px 0 17px;letter-spacing:-.03em}.badge{font-size:12px;padding:9px 13px}.hero-art{height:270px;margin-top:4px}.city{width:115%;right:-14%;bottom:-2%}.hero-action{margin-top:26px;gap:12px}.hero-action .btn{min-height:58px;font-size:16px}.time-note{font-size:12px}
+  .bar{height:64px;border-radius:24px;padding-left:17px}.logo img{height:21px}.header-site{font-size:12px;padding:0 13px}
+  .hero-copy{padding:32px 20px 0}.hero h1{margin:20px 0 17px;letter-spacing:-.03em}.badge{font-size:12px;padding:9px 13px}.hero-art{height:270px;margin-top:4px}.city{width:100%;right:0;bottom:0}.hero-action{margin-top:26px;gap:12px}.hero-action .btn{min-height:58px;font-size:16px}.time-note{font-size:12px}
   .survey-card{padding:26px 14px 24px}.progress-track{margin-bottom:28px}.step-heading{margin-bottom:24px}.step-heading p{font-size:14px}.form-grid{grid-template-columns:1fr;gap:22px}.form-grid .question{grid-column:1}.choices{grid-template-columns:1fr}.question{margin-bottom:23px}.scale-main{gap:5px}.scale-main span{min-height:56px;border-radius:13px}.followup-box{padding:17px 14px}.form-nav{margin-top:26px;padding-top:20px}.form-nav .btn{min-width:108px;padding:0 18px}.form-nav .btn-next{min-width:135px}.footer{padding:20px 16px 26px;flex-direction:column;align-items:flex-start;gap:6px}.success{padding:28px 0 20px}.success p{font-size:15px}
 }
 @media(max-width:380px){
-  .section{padding-left:4px;padding-right:4px}.survey-card{padding-left:6px;padding-right:6px}.hero-copy{padding-left:16px;padding-right:16px}.hero h1{font-size:34px}.header{padding-left:6px;padding-right:6px}.header-note{display:none}.bar{justify-content:center}.rate{grid-template-columns:repeat(5,minmax(44px,1fr)) minmax(58px,1.25fr);gap:4px}.rate .na span{font-size:9px}.survey-shell .step-heading,.survey-shell .question:not(.matrix-question),.form-nav,.submit-error{margin-left:8px;margin-right:8px}.matrix-question{margin-left:8px;margin-right:8px}.matrix-item{padding-left:0;padding-right:0}.scale-caption{font-size:11px}.form-nav .btn{min-width:100px;padding:0 13px}.form-nav .btn-next{min-width:125px}.success{padding-left:12px;padding-right:12px}
+  .section{padding-left:4px;padding-right:4px}.survey-card{padding-left:6px;padding-right:6px}.hero-copy{padding-left:16px;padding-right:16px}.hero h1{font-size:34px}.header{padding-left:6px;padding-right:6px}.header-site{width:44px;padding:0}.header-site-label{display:none}.rate{grid-template-columns:repeat(5,minmax(44px,1fr)) minmax(58px,1.25fr);gap:4px}.rate .na span{font-size:9px}.survey-shell .step-heading,.survey-shell .question:not(.matrix-question),.form-nav,.submit-error{margin-left:8px;margin-right:8px}.matrix-question{margin-left:8px;margin-right:8px}.matrix-item{padding-left:0;padding-right:0}.scale-caption{font-size:11px}.form-nav .btn{min-width:100px;padding:0 13px}.form-nav .btn-next{min-width:125px}.success{padding-left:12px;padding-right:12px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.snow{display:none}
@@ -175,7 +178,7 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
 <header class="header">
   <div class="bar">
     <a class="logo" href="https://sodaa.ru" target="_blank" rel="noopener" aria-label="СОДА — трафик-агентство"><img src="assets/img/soda-logo-dark.png" alt="СОДА" width="216" height="26"></a>
-    <div class="header-note">Итоги 2026 <span class="desktop-note">·</span> <span class="desktop-note">планы на 2027</span></div>
+    <a class="btn btn-green header-site" href="https://sodaa.ru" target="_blank" rel="noopener"><span class="header-site-label">На сайт СОДА</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 <main>
@@ -185,7 +188,7 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
       <div class="hero-copy">
         <span class="badge"><svg aria-hidden="true"><use href="#i-star"/></svg>С наступающим 2027 годом!</span>
         <h1>Спасибо, что строили этот год <span>вместе с нами</span></h1>
-        <p class="lead">Расскажите, что получилось хорошо, а что стоит улучшить. Ответы читает руководитель направления, и каждый из них мы учтём в планах на следующий год.</p>
+        <p class="lead">Расскажите, что получилось хорошо, а что стоит улучшить в работе с направлением НДЖ<br>Каждый ответ читает руководитель направления и учтёт его в планах на следующий год</p>
         <div class="hero-action">
           <a class="btn btn-white" href="#survey" id="start">Начать<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <span class="time-note">Займёт около 3 минут</span>
@@ -203,10 +206,10 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
           </defs>
           <circle cx="543" cy="100" r="47" fill="#d8eeea" opacity=".75"/>
           <path d="M0 460 96 390l60 27 90-72 82 49 101-68 96 58 88-46 107 71v161H0Z" fill="#254847" opacity=".58"/>
-          <path d="M52 264h140v259H52z" fill="url(#b2)"/><path d="m44 264 20-18h140l-12 18Z" fill="url(#snowcap)"/><path d="M67 282h110v220H67z" fill="url(#win1)"/>
-          <path d="M191 176h179v347H191z" fill="url(#b1)"/><path d="m181 176 24-20h181l-16 20Z" fill="url(#snowcap)"/><path d="M211 197h139v300H211z" fill="url(#win2)"/>
-          <path d="M365 240h131v283H365z" fill="url(#b2)"/><path d="m357 240 18-17h137l-16 17Z" fill="url(#snowcap)"/><path d="M383 260h95v244h-95z" fill="url(#win1)"/>
-          <path d="M480 118h172v405H480z" fill="url(#b1)"/><path d="m471 118 20-20h178l-17 20Z" fill="url(#snowcap)"/><path d="M502 143h128v352H502z" fill="url(#win2)"/>
+          <path d="M52 264h140v259H52z" fill="url(#b2)"/><path d="M44 264v-4c0-9 7-16 16-16h128c9 0 16 7 16 16v4Z" fill="url(#snowcap)"/><path d="M67 282h110v220H67z" fill="url(#win1)"/>
+          <path d="M191 176h179v347H191z" fill="url(#b1)"/><path d="M181 176v-4c0-9 7-16 16-16h173c9 0 16 7 16 16v4Z" fill="url(#snowcap)"/><path d="M211 197h139v300H211z" fill="url(#win2)"/>
+          <path d="M365 240h131v283H365z" fill="url(#b2)"/><path d="M357 240v-4c0-9 7-16 16-16h123c9 0 16 7 16 16v4Z" fill="url(#snowcap)"/><path d="M383 260h95v244h-95z" fill="url(#win1)"/>
+          <path d="M480 118h172v405H480z" fill="url(#b1)"/><path d="M471 118v-4c0-9 7-16 16-16h166c9 0 16 7 16 16v4Z" fill="url(#snowcap)"/><path d="M502 143h128v352H502z" fill="url(#win2)"/>
           <path d="M0 513c132-45 212-17 325-3 128 16 236-43 395-9v69H0Z" fill="#d6e9e6"/><path d="M0 537c149-28 263 17 405 3 112-11 209-28 315-3v33H0Z" fill="#f3f8f7"/>
           <g stroke="#173535" stroke-width="7" stroke-linecap="round"><path d="M105 471v55m-27-37 27-27 27 27M94 506l11-16 11 16M414 471v55m-27-37 27-27 27 27M403 506l11-16 11 16"/></g>
         </svg>
@@ -223,25 +226,25 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
         </div>
         <form id="survey-form" novalidate>
           <section class="step" data-step="0" aria-labelledby="step-title-0">
-            <div class="step-heading"><h2 id="step-title-0" tabindex="-1">Давайте познакомимся поближе</h2><p>Так мы поймём, о каком проекте идёт речь, и сможем ответить вам лично.</p></div>
+            <div class="step-heading"><h2 id="step-title-0" tabindex="-1">Давайте познакомимся поближе</h2><p>Опрос по итогам работы с направлением НДЖ в 2026 году<br>Укажите проект и оставьте контакты, чтобы мы могли ответить вам лично</p></div>
             <div class="form-grid">
-              <div class="question wide" data-field="contact_name"><label class="question-title" for="contact_name"><span class="num">01</span>Контактное лицо<span class="required">*</span></label><input class="text-input" id="contact_name" name="contact_name" type="text" autocomplete="name" placeholder="Имя и фамилия" required><div class="field-error" role="alert">Пожалуйста, укажите имя</div></div>
-              <div class="question wide"><label class="question-title" for="position"><span class="num">02</span>Должность</label><input class="text-input" id="position" name="position" type="text" autocomplete="organization-title" placeholder="Например, директор по маркетингу"></div>
-              <div class="question" data-field="developer"><label class="question-title" for="developer"><span class="num">03</span>Застройщик<span class="required">*</span></label><input class="text-input" id="developer" name="developer" type="text" autocomplete="organization" required><div class="field-error" role="alert">Пожалуйста, укажите застройщика</div></div>
-              <div class="question" data-field="city"><label class="question-title" for="city"><span class="num">04</span>Город<span class="required">*</span></label><input class="text-input" id="city" name="city" type="text" autocomplete="address-level2" required><div class="field-error" role="alert">Пожалуйста, укажите город</div></div>
-              <div class="question wide"><label class="question-title" for="project"><span class="num">05</span>Проект / ЖК</label><input class="text-input" id="project" name="project" type="text" placeholder="Если у вас несколько проектов"></div>
+              <div class="question" data-field="developer"><label class="question-title" for="developer">Застройщик<span class="required">*</span></label><input class="text-input" id="developer" name="developer" type="text" autocomplete="organization" required><div class="field-error" role="alert">Пожалуйста, укажите застройщика</div></div>
+              <div class="question" data-field="city"><label class="question-title" for="city">Город<span class="required">*</span></label><input class="text-input" id="city" name="city" type="text" autocomplete="address-level2" required><div class="field-error" role="alert">Пожалуйста, укажите город</div></div>
+              <div class="question wide"><label class="question-title" for="project">Проект / ЖК</label><input class="text-input" id="project" name="project" type="text" placeholder="Если у вас несколько проектов"></div>
+              <div class="question" data-field="contact_name"><label class="question-title" for="contact_name">Контактное лицо<span class="required">*</span></label><input class="text-input" id="contact_name" name="contact_name" type="text" autocomplete="name" placeholder="Имя и фамилия" required><div class="field-error" role="alert">Пожалуйста, укажите имя</div></div>
+              <div class="question"><label class="question-title" for="position">Должность</label><input class="text-input" id="position" name="position" type="text" autocomplete="organization-title" placeholder="Например, директор по маркетингу"></div>
             </div>
           </section>
 
           <section class="step" data-step="1" aria-labelledby="step-title-1" hidden>
-            <div class="step-heading"><h2 id="step-title-1" tabindex="-1">Общее впечатление</h2><p>Оцените ваш опыт работы с нами за этот год.</p></div>
-            <fieldset class="question" data-field="recommend_score"><legend class="question-title"><span class="num">06</span>Насколько вероятно, что вы порекомендуете нас коллегам?<span class="required">*</span></legend><div class="scale-main">
+            <div class="step-heading"><h2 id="step-title-1" tabindex="-1">Общее впечатление</h2><p>Оцените ваш опыт работы с нами за этот год</p></div>
+            <fieldset class="question" data-field="recommend_score"><legend class="question-title">Насколько вероятно, что вы порекомендуете нас коллегам?<span class="required">*</span></legend><div class="scale-main">
               <label><input type="radio" name="recommend_score" value="1" required><span>1</span></label><label><input type="radio" name="recommend_score" value="2"><span>2</span></label><label><input type="radio" name="recommend_score" value="3"><span>3</span></label><label><input type="radio" name="recommend_score" value="4"><span>4</span></label><label><input type="radio" name="recommend_score" value="5"><span>5</span></label>
             </div><div class="scale-caption"><span>Точно нет</span><span>Обязательно</span></div><div class="field-error" role="alert">Выберите оценку</div></fieldset>
           </section>
 
           <section class="step" data-step="2" aria-labelledby="step-title-2" hidden>
-            <div class="step-heading"><h2 id="step-title-2" tabindex="-1">Оцените нашу работу по направлениям</h2><p>1 — плохо, 5 — отлично. Если не сталкивались с чем-то напрямую, выберите «Не могу оценить».</p></div>
+            <div class="step-heading"><h2 id="step-title-2" tabindex="-1">Оцените нашу работу по направлениям</h2><p>1 — плохо, 5 — отлично<br>Если не сталкивались с чем-то напрямую, выберите «Не могу оценить»</p></div>
             <div class="matrix" id="matrix">
               <div class="matrix-item" data-rating="leads_quantity"><span class="question-title">Количество заявок</span><div class="rate" role="radiogroup" aria-label="Количество заявок">
                 <label><input type="radio" name="leads_quantity" value="1"><span>1</span></label><label><input type="radio" name="leads_quantity" value="2"><span>2</span></label><label><input type="radio" name="leads_quantity" value="3"><span>3</span></label><label><input type="radio" name="leads_quantity" value="4"><span>4</span></label><label><input type="radio" name="leads_quantity" value="5"><span>5</span></label><label class="na"><input type="radio" name="leads_quantity" value="Не могу оценить"><span>Не могу<br>оценить</span></label>
@@ -268,8 +271,8 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
           </section>
 
           <section class="step" data-step="3" aria-labelledby="step-title-3" hidden>
-            <div class="step-heading"><h2 id="step-title-3" tabindex="-1">Что было ценно</h2><p>Отметьте до трёх самых важных для вас вещей.</p></div>
-            <fieldset class="question"><legend class="question-title"><span class="num">08</span>Что вам больше всего нравилось в работе с нами?</legend><div class="choices" id="valuable-choices">
+            <div class="step-heading"><h2 id="step-title-3" tabindex="-1">Что было ценно</h2><p>Отметьте всё, что было для вас важно</p></div>
+            <fieldset class="question"><legend class="question-title">Что вам больше всего нравилось в работе с нами?</legend><div class="choices" id="valuable-choices">
               <label class="choice"><input type="checkbox" name="valuable" value="Стабильный поток заявок"><span>Стабильный поток заявок</span></label>
               <label class="choice"><input type="checkbox" name="valuable" value="Качество лидов"><span>Качество лидов</span></label>
               <label class="choice"><input type="checkbox" name="valuable" value="Быстрая реакция"><span>Быстрая реакция</span></label>
@@ -278,13 +281,13 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
               <label class="choice"><input type="checkbox" name="valuable" value="Стратегическое мышление и идеи"><span>Стратегическое мышление и идеи</span></label>
               <label class="choice"><input type="checkbox" name="valuable" value="Конкретный специалист в команде"><span>Конкретный специалист в команде</span></label>
               <label class="choice"><input type="checkbox" name="valuable" value="Гибкость в работе с бюджетом"><span>Гибкость в работе с бюджетом</span></label>
-            </div><div class="counter" id="valuable-counter" aria-live="polite">Выбрано 0 из 3</div><div class="other-field"><label class="question-title" for="valuable_other">Своё: что ещё было ценно</label><input class="text-input" id="valuable_other" name="valuable_other" type="text" placeholder="Ваш вариант"></div></fieldset>
-            <div class="question"><label class="question-title" for="memorable"><span class="num">09</span>Что запомнилось особенно?</label><textarea class="text-input" id="memorable" name="memorable" placeholder="Кейс, решение, человек в команде"></textarea></div>
+            </div><div class="other-field"><label class="question-title" for="valuable_other">Или поделитесь своим мнением о том, что ещё было ценно</label><input class="text-input" id="valuable_other" name="valuable_other" type="text" placeholder="Необязательно, но нам было бы ценно узнать"></div></fieldset>
+            <div class="question"><label class="question-title" for="memorable">Что запомнилось особенно?</label><textarea class="text-input" id="memorable" name="memorable" placeholder="Кейс, решение, человек в команде"></textarea></div>
           </section>
 
           <section class="step" data-step="4" aria-labelledby="step-title-4" hidden>
-            <div class="step-heading"><h2 id="step-title-4" tabindex="-1">Что улучшить</h2><p>Можно выбрать несколько вариантов. Честный ответ поможет нам больше, чем вежливый.</p></div>
-            <fieldset class="question"><legend class="question-title"><span class="num">10</span>Что мешало или вызывало неудобства?</legend><div class="choices" id="obstacles-choices">
+            <div class="step-heading"><h2 id="step-title-4" tabindex="-1">Что улучшить</h2><p>Можно выбрать несколько вариантов<br>Честный ответ поможет нам больше, чем вежливый</p></div>
+            <fieldset class="question"><legend class="question-title">Что мешало или вызывало неудобства?</legend><div class="choices" id="obstacles-choices">
               <label class="choice"><input type="checkbox" name="obstacles" value="Долгие ответы"><span>Долгие ответы</span></label>
               <label class="choice"><input type="checkbox" name="obstacles" value="Мало инициативы с вашей стороны"><span>Мало инициативы с вашей стороны</span></label>
               <label class="choice"><input type="checkbox" name="obstacles" value="Непонятная отчётность"><span>Непонятная отчётность</span></label>
@@ -293,33 +296,33 @@ textarea.text-input{min-height:116px;resize:vertical;line-height:1.5}
               <label class="choice"><input type="checkbox" name="obstacles" value="Смена специалистов на проекте"><span>Смена специалистов на проекте</span></label>
               <label class="choice"><input type="checkbox" name="obstacles" value="Срывы сроков"><span>Срывы сроков</span></label>
               <label class="choice"><input type="checkbox" name="obstacles" value="Ничего не мешало" data-exclusive><span>Ничего не мешало</span></label>
-            </div><div class="other-field"><label class="question-title" for="obstacles_other">Своё: что ещё мешало</label><input class="text-input" id="obstacles_other" name="obstacles_other" type="text" placeholder="Ваш вариант"></div></fieldset>
-            <div class="followup-box"><div class="question"><label class="question-title" for="followup_answer"><span class="num">11</span><span id="followup-label">Что нам точно нельзя потерять в 2027 году?</span></label><textarea class="text-input" id="followup_answer" name="followup_answer" placeholder="Расскажите чуть подробнее"></textarea></div></div>
+            </div><div class="other-field"><label class="question-title" for="obstacles_other">Или расскажите, что ещё мешало в работе</label><input class="text-input" id="obstacles_other" name="obstacles_other" type="text" placeholder="Необязательно, но нам было бы ценно узнать"></div></fieldset>
+            <div class="followup-box"><div class="question"><label class="question-title" for="followup_answer"><span id="followup-label">Что нам точно нельзя потерять в 2027 году?</span></label><textarea class="text-input" id="followup_answer" name="followup_answer" placeholder="Расскажите чуть подробнее"></textarea></div></div>
           </section>
 
           <section class="step" data-step="5" aria-labelledby="step-title-5" hidden>
-            <div class="step-heading"><h2 id="step-title-5" tabindex="-1">Планы на 2027</h2><p>Можно выбрать несколько вариантов. Это поможет нам заранее подготовить решения под ваши цели.</p></div>
-            <fieldset class="question"><legend class="question-title"><span class="num">12</span>Какие задачи стоят перед проектом в 2027 году?</legend><div class="choices">
+            <div class="step-heading"><h2 id="step-title-5" tabindex="-1">Планы на 2027</h2><p>Можно выбрать несколько вариантов<br>Это поможет нам заранее подготовить решения под ваши цели</p></div>
+            <fieldset class="question"><legend class="question-title">Какие задачи стоят перед проектом в 2027 году?</legend><div class="choices">
               <label class="choice"><input type="checkbox" name="plans" value="Старт продаж новой очереди или нового ЖК"><span>Старт продаж новой очереди или нового ЖК</span></label>
               <label class="choice"><input type="checkbox" name="plans" value="Рост объёма продаж"><span>Рост объёма продаж</span></label>
-              <label class="choice"><input type="checkbox" name="plans" value="Снижение стоимости сделки"><span>Снижение стоимости сделки</span></label>
               <label class="choice"><input type="checkbox" name="plans" value="Выход на новую аудиторию или рынок"><span>Выход на новую аудиторию или рынок</span></label>
               <label class="choice"><input type="checkbox" name="plans" value="Усиление бренда девелопера"><span>Усиление бренда девелопера</span></label>
               <label class="choice"><input type="checkbox" name="plans" value="Сквозная аналитика и прозрачность воронки"><span>Сквозная аналитика и прозрачность воронки</span></label>
-            </div><div class="other-field"><label class="question-title" for="plans_other">Своё: другие задачи</label><input class="text-input" id="plans_other" name="plans_other" type="text" placeholder="Ваш вариант"></div></fieldset>
-            <fieldset class="question"><legend class="question-title"><span class="num">13</span>Хотите обсудить итоги года и планы на 2027?</legend><div class="segment"><label><input type="radio" name="discuss" value="Да, напишите мне"><span>Да, напишите мне</span></label><label><input type="radio" name="discuss" value="Не сейчас"><span>Не сейчас</span></label></div></fieldset>
+            </div><div class="other-field"><label class="question-title" for="plans_other">Или расскажите о других задачах на 2027 год</label><input class="text-input" id="plans_other" name="plans_other" type="text" placeholder="Необязательно, но нам было бы ценно узнать"></div></fieldset>
+            <fieldset class="question"><legend class="question-title">Хотите обсудить итоги года и планы на 2027?</legend><div class="segment"><label><input type="radio" name="discuss" value="Да, напишите мне"><span>Да, напишите мне</span></label><label><input type="radio" name="discuss" value="Не сейчас"><span>Не сейчас</span></label></div></fieldset>
           </section>
 
           <div class="form-nav" id="form-nav">
             <button class="btn btn-quiet btn-back" type="button" id="back" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg>Назад</button>
             <button class="btn btn-green btn-next" type="submit" id="next"><span>Далее</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span class="spinner" aria-hidden="true"></span></button>
           </div>
-          <div class="submit-error" id="submit-error" role="alert">Не удалось отправить ответы. Проверьте подключение к интернету и попробуйте ещё раз.</div>
+          <div class="submit-error" id="submit-error" role="alert">Не удалось отправить ответы<br>Проверьте подключение к интернету и попробуйте ещё раз</div>
         </form>
         <div class="success" id="success" aria-live="polite" hidden>
+          <img class="success-logo" src="assets/img/soda-logo-dark.png" alt="СОДА" width="216" height="26">
           <div class="success-icon"><svg aria-hidden="true"><use href="#i-star"/></svg></div>
           <h2 tabindex="-1" id="success-title">Спасибо! Ваши ответы у нас</h2>
-          <p>Желаем, чтобы 2027 год принёс вашим проектам высокие продажи, довольных покупателей и спокойные сдачи в срок. В январе расскажем, что мы изменим по итогам ваших ответов.</p>
+          <p>Желаем, чтобы 2027 год принёс вашим проектам высокие продажи, довольных покупателей и спокойные сдачи в срок<br>В январе расскажем, что мы изменим по итогам ваших ответов</p>
           <div class="signature">С наступающим Новым годом! Команда СОДА</div>
         </div>
       </div>
@@ -344,7 +347,6 @@ const CONFIG = {
   const next=document.getElementById('next');
   const back=document.getElementById('back');
   const submitError=document.getElementById('submit-error');
-  const valuable=[...form.querySelectorAll('input[name="valuable"]')];
   const obstacles=[...form.querySelectorAll('input[name="obstacles"]')];
   let currentStep=0;
   let submitting=false;
@@ -394,14 +396,6 @@ const CONFIG = {
     }catch(e){}
   }
 
-  function updateValuable(){
-    const count=valuable.filter(el=>el.checked).length;
-    valuable.forEach(el=>{el.disabled=count>=3&&!el.checked;});
-    const counter=document.getElementById('valuable-counter');
-    counter.textContent='Выбрано '+count+' из 3';
-    counter.classList.toggle('limit',count===3);
-  }
-
   function updateFollowup(){
     const score=Number(getRadioValue('recommend_score'));
     const label=score<=3?'Что главное пошло не так?':score===4?'Чего не хватило до 5?':'Что нам точно нельзя потерять в 2027 году?';
@@ -449,7 +443,6 @@ const CONFIG = {
     }
   }
 
-  valuable.forEach(el=>el.addEventListener('change',updateValuable));
   obstacles.forEach(el=>el.addEventListener('change',()=>{
     if(!el.checked) return;
     if(el.hasAttribute('data-exclusive')) obstacles.forEach(other=>{if(other!==el) other.checked=false;});
@@ -530,10 +523,11 @@ const CONFIG = {
         await new Promise(resolve=>setTimeout(resolve,650));
       }
       try{localStorage.removeItem(CONFIG.storageKey);}catch(err){}
+      document.body.classList.add('submitted');
       form.hidden=true;
       document.getElementById('progress').hidden=true;
       document.getElementById('success').hidden=false;
-      document.getElementById('survey').scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'center'});
+      document.getElementById('survey').scrollIntoView({behavior:'auto',block:'start'});
       setTimeout(()=>document.getElementById('success-title').focus({preventScroll:true}),reducedMotion?0:300);
     }catch(err){
       submitError.classList.add('show');
@@ -548,7 +542,6 @@ const CONFIG = {
   });
 
   restoreDraft();
-  updateValuable();
   updateFollowup();
   showStep(currentStep,false);
   if(!CONFIG.endpoint&&(location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
