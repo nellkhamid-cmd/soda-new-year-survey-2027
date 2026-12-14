@@ -1,7 +1,7 @@
 /*
  * Веб-приложение для приёма ответов анкеты СОДА.
  * 1. Создайте проект на script.google.com и вставьте этот файл.
- * 2. Заполните SPREADSHEET_ID. Для CRM и почты заполните нужные настройки ниже.
+ * 2. Заполните SPREADSHEET_ID. При необходимости настройте почту и Telegram ниже.
  * 3. Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone.
  * 4. URL веб-приложения вставьте в CONFIG.endpoint в index.html.
  */
@@ -9,13 +9,14 @@ const CONFIG = {
   SPREADSHEET_ID: '',
   SHEET_NAME: 'Ответы',
 
-  // Необязательно: URL обработчика CRM, принимающего POST с JSON.
-  CRM_WEBHOOK_URL: '',
-  CRM_HEADERS: {},
-
   // Необязательно: адрес руководителя для уведомления о каждой анкете.
   EMAIL_TO: '',
-  EMAIL_SUBJECT: 'Новый новогодний опрос — СОДА'
+  EMAIL_SUBJECT: 'Новый новогодний опрос — СОДА',
+
+  // Необязательно: токен бота от @BotFather и ID чата, куда добавлен бот.
+  // Не переносите токен в index.html: он должен храниться только здесь.
+  TELEGRAM_BOT_TOKEN: '',
+  TELEGRAM_CHAT_ID: ''
 };
 
 const HEADERS = [
@@ -39,8 +40,8 @@ function doPost(e) {
     const data = JSON.parse(e.postData.contents);
     const row = buildRow(data);
     appendResponse(row);
-    sendToCrm(data);
     sendEmail(data);
+    sendToTelegram(data);
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error(error);
@@ -85,17 +86,50 @@ function buildRow(data) {
   ];
 }
 
-function sendToCrm(data) {
-  if (!CONFIG.CRM_WEBHOOK_URL) return;
-  const response = UrlFetchApp.fetch(CONFIG.CRM_WEBHOOK_URL, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: CONFIG.CRM_HEADERS,
-    payload: JSON.stringify(data),
-    muteHttpExceptions: true
-  });
-  if (response.getResponseCode() >= 300) {
-    throw new Error('CRM вернула HTTP ' + response.getResponseCode());
+function sendToTelegram(data) {
+  if (!CONFIG.TELEGRAM_BOT_TOKEN && !CONFIG.TELEGRAM_CHAT_ID) return;
+  if (!CONFIG.TELEGRAM_BOT_TOKEN || !CONFIG.TELEGRAM_CHAT_ID) {
+    throw new Error('Для Telegram заполните и TELEGRAM_BOT_TOKEN, и TELEGRAM_CHAT_ID');
+  }
+
+  const list = value => Array.isArray(value) ? value.join('; ') : (value || '');
+  const lines = [
+    'Новый новогодний опрос — СОДА',
+    '',
+    'Застройщик: ' + (data.developer || '—'),
+    'Город: ' + (data.city || '—'),
+    'Проект / ЖК: ' + (data.project || '—'),
+    'Контактное лицо: ' + (data.contact_name || '—'),
+    'Должность: ' + (data.position || '—'),
+    'Оценка: ' + (data.recommend_score || '—') + ' / 5'
+  ];
+  if (data.valuable.length || data.valuable_other) {
+    lines.push('Что было ценно: ' + [list(data.valuable), data.valuable_other].filter(Boolean).join('; '));
+  }
+  if (data.obstacles.length || data.obstacles_other) {
+    lines.push('Что улучшить: ' + [list(data.obstacles), data.obstacles_other].filter(Boolean).join('; '));
+  }
+  if (data.plans.length || data.plans_other) {
+    lines.push('Планы на 2027: ' + [list(data.plans), data.plans_other].filter(Boolean).join('; '));
+  }
+  lines.push('Обсудить итоги: ' + (data.discuss || '—'));
+  lines.push('', 'Полные ответы сохранены в таблице');
+
+  const response = UrlFetchApp.fetch(
+    'https://api.telegram.org/bot' + CONFIG.TELEGRAM_BOT_TOKEN + '/sendMessage',
+    {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify({
+        chat_id: CONFIG.TELEGRAM_CHAT_ID,
+        text: lines.join('\n')
+      }),
+      muteHttpExceptions: true
+    }
+  );
+  const result = JSON.parse(response.getContentText());
+  if (response.getResponseCode() >= 300 || !result.ok) {
+    throw new Error('Telegram не принял сообщение: HTTP ' + response.getResponseCode());
   }
 }
 
